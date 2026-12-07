@@ -6,6 +6,20 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+- Builds and runs on JDK 17 through 25. CI tests JDK 17 and 25.
+- Upgraded the toolchain: Gradle 8.10.2 → 9.9.3, Kotlin 1.9.24 → 2.5.0
+  (the `kotlin("jvm")` plugin and the `kotlin-compiler-embeddable` parser),
+  Kover 0.8.3 → 0.9.9 and JUnit 5.10.2 → 6.1.3, with the JUnit Platform launcher
+  declared explicitly as Gradle 9 requires. The `sample-apps/todolist` fixture
+  moves to the same Gradle, Kotlin and Kover versions.
+- `KotlinParser` uses the Kotlin 2.x compiler API: `CompilerConfiguration.create()`
+  in place of the now-internal constructor, and an explicit opt-in for
+  `KotlinCoreEnvironment`. Analysis output is unchanged: the `analyze` and
+  `mutate` baselines are identical.
+- CI actions: `actions/checkout` v7, `actions/setup-java` v6,
+  `gradle/actions/setup-gradle` v6.
+
 ## [0.2.0] — 2026-09-30
 
 ### Added

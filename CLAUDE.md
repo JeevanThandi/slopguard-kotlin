@@ -32,13 +32,17 @@ The TypeScript port (`src/mutation/`) is the reference:
 
 ## Environment gotcha (important)
 
-There is **no JDK, Gradle or Kotlin on PATH** in the default dev sandbox. A
-Temurin 21 JDK was bootstrapped to `~/.local/java-sdk`. Export it before any
-Gradle command (the Gradle wrapper downloads the distribution itself):
+The build needs **JDK 17–25** (Gradle 9.9 runs on 17+; the bytecode target is
+17). The Gradle wrapper downloads Gradle itself. On a machine with sdkman, any
+installed JDK in that range works, e.g.:
 
 ```bash
-export JAVA_HOME="$HOME/.local/java-sdk" && export PATH="$JAVA_HOME/bin:$PATH"
+export JAVA_HOME="$HOME/.sdkman/candidates/java/current" && export PATH="$JAVA_HOME/bin:$PATH"
 ```
+
+Toolchain versions: Gradle 9.9.3, Kotlin 2.5.0 (plugin **and**
+`kotlin-compiler-embeddable` — bump them together), Kover 0.9.9, JUnit 6.1.3.
+The `sample-apps/todolist` fixture pins the same Gradle, Kotlin and Kover.
 
 ## Build / test / run
 
@@ -76,6 +80,10 @@ the shallowest (aggregate) one. Kover aggregation is wired in the root
 
 A Gradle multi-module build mirroring the Swift port's target layout. The only
 third-party runtime dependency is `kotlin-compiler-embeddable` (a PSI parser).
+`KotlinParser` builds its environment with `CompilerConfiguration.create()` and
+an `@OptIn(CoreEnvironmentDeprecation::class)` on `KotlinCoreEnvironment` — the
+standalone PSI entry point Kotlin 2.x flags for a future rework. Expect to touch
+that file on each compiler bump.
 
 - **`core/`** — pure analysis, no subprocesses. `Crap.kt` (the formula),
   `Models.kt` (data classes + schema), `analysis/` (the `KotlinParser` PSI

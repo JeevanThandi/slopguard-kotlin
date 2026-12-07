@@ -20,7 +20,7 @@ wCRAP(m) = (cyc × cog) × (1 − cov/100)³ + sqrt(cyc × cog)
 
 ## Install
 
-Build from source (requires JDK 17+):
+Build from source (requires JDK 17+; tested on 17 and 25):
 
 ```bash
 git clone https://github.com/JeevanThandi/slopguard-kotlin.git

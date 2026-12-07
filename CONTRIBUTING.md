@@ -14,7 +14,7 @@ coverage is gathered) are free to differ; the observable contract is not.
 
 ## Building & testing
 
-Requires a JDK 17+ (the Gradle wrapper handles Gradle itself):
+Requires a JDK 17+ (tested on 17 and 25; the Gradle wrapper handles Gradle itself):
 
 ```bash
 ./gradlew build      # compile + test everything
