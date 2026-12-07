@@ -1,8 +1,8 @@
 plugins {
-    kotlin("jvm") version "1.9.24" apply false
+    kotlin("jvm") version "2.5.0" apply false
     // Kover instruments the project's own tests so slopguard-kotlin can dogfood
     // itself with real coverage. The root project hosts the aggregated report.
-    id("org.jetbrains.kotlinx.kover") version "0.8.3"
+    id("org.jetbrains.kotlinx.kover") version "0.9.9"
 }
 
 allprojects {

@@ -1,7 +1,8 @@
 package dev.slopguard.core.analysis
 
-import org.jetbrains.kotlin.cli.common.CLIConfigurationKeys
+import org.jetbrains.kotlin.CoreEnvironmentDeprecation
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
+import org.jetbrains.kotlin.cli.create
 import org.jetbrains.kotlin.cli.jvm.compiler.EnvironmentConfigFiles
 import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment
 import org.jetbrains.kotlin.com.intellij.openapi.Disposable
@@ -24,9 +25,12 @@ import org.jetbrains.kotlin.psi.KtFile
 class KotlinParser : AutoCloseable {
     private val disposable: Disposable = Disposer.newDisposable("slopguard-kotlin-parser")
 
+    // KotlinCoreEnvironment is the compiler's standalone PSI entry point (detekt and
+    // ktlint use it the same way). Kotlin 2.x marks it for a future rework, so its use
+    // is an explicit opt-in; revisit when the compiler ships the replacement API.
+    @OptIn(CoreEnvironmentDeprecation::class)
     private val factory: PsiFileFactory by lazy {
-        val configuration = CompilerConfiguration().apply {
-            put(CLIConfigurationKeys.MESSAGE_COLLECTOR_KEY, MessageCollector.NONE)
+        val configuration = CompilerConfiguration.create(messageCollector = MessageCollector.NONE).apply {
             put(CommonConfigurationKeys.MODULE_NAME, "slopguard")
         }
         val environment = KotlinCoreEnvironment.createForProduction(
